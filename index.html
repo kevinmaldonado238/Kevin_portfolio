@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kevin Maldonado | Data Analyst</title>
+
+    <!-- External Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Favicon (Initials KM) -->
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%230A192F'/><text x='50' y='50' fill='%2364FFDA' font-family='sans-serif' font-weight='bold' font-size='60' text-anchor='middle' dy='.35em'>KM</text></svg>">
+
+    <!-- Tailwind Config (Required for CDN) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Space Grotesk', 'sans-serif'],
+                    },
+                    colors: {
+                        accent: '#64FFDA',
+                        dark: '#0A192F',
+                        light: '#CCD6F6',
+                        slate: '#8892B0',
+                        glass: 'rgba(17, 34, 64, 0.75)'
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'spin-slow': 'spin 12s linear infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+
+<body class="bg-dark text-slate font-sans selection:bg-accent selection:text-dark overflow-x-hidden">
+
+    <!-- Canvas Background -->
+    <div id="canvas-container">
+        <canvas id="particles"></canvas>
+    </div>
+
+    <!-- Custom Cursor -->
+    <div class="cursor-dot hidden md:block"></div>
+    <div class="cursor-outline hidden md:block"></div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 top-0 transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <a href="#"
+                class="text-accent font-display font-bold text-2xl tracking-tighter hover:text-white transition-colors">
+                &lt;Kevin/&gt;
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex items-center space-x-8">
+                <a href="#about" class="text-sm font-medium hover:text-accent transition-colors"><span
+                        class="text-accent">01.</span> About</a>
+                <a href="#experience" class="text-sm font-medium hover:text-accent transition-colors"><span
+                        class="text-accent">02.</span> Experience</a>
+                <a href="#projects" class="text-sm font-medium hover:text-accent transition-colors"><span
+                        class="text-accent">03.</span> Projects</a>
+                <a href="#contact" class="text-sm font-medium hover:text-accent transition-colors"><span
+                        class="text-accent">04.</span> Contact</a>
+                <!-- Resume Link -->
+                <a href="kevin_maldonado_resume.pdf" target="_blank""
+                    class="border border-accent text-accent px-4 py-2 rounded text-sm hover:bg-accent/10 transition-colors">Resume</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="md:hidden text-accent" id="menu-btn">
+                <i data-lucide="menu"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div class="md:hidden fixed inset-0 bg-dark/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-300 flex items-center justify-center"
+            id="mobile-menu">
+            <button class="absolute top-6 right-6 text-accent" id="close-menu">
+                <i data-lucide="x"></i>
+            </button>
+            <div class="flex flex-col space-y-8 text-center">
+                <a href="#about" class="text-xl font-medium hover:text-accent transition-colors mobile-link">About</a>
+                <a href="#experience"
+                    class="text-xl font-medium hover:text-accent transition-colors mobile-link">Experience</a>
+                <a href="#projects"
+                    class="text-xl font-medium hover:text-accent transition-colors mobile-link">Projects</a>
+                <a href="#contact"
+                    class="text-xl font-medium hover:text-accent transition-colors mobile-link">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="max-w-6xl mx-auto px-6 sm:px-12 md:px-24">
+
+        <!-- Hero Section -->
+        <section class="min-h-screen flex flex-col justify-center items-start pt-20">
+            <p class="text-accent font-mono mb-5 reveal">Hi, my name is</p>
+            <h1 class="text-5xl sm:text-7xl font-display font-bold text-light mb-4 reveal delay-100">
+                Kevin Maldonado.
+            </h1>
+            <h2 class="text-4xl sm:text-6xl font-display font-bold text-slate mb-8 reveal delay-200">
+                I turn data into direction.
+            </h2>
+            <p class="max-w-xl text-lg mb-12 leading-relaxed reveal delay-300">
+                I'm a Data Analyst based in New York with a background in Political Science from Cornell University. I
+                specialize in transforming complex datasets into actionable insights using SQL, Tableau, and Python.
+            </p>
+            <a href="#projects"
+                class="group border border-accent text-accent px-8 py-4 rounded font-mono hover:bg-accent/10 transition-colors reveal delay-400 inline-flex items-center">
+                See my work
+                <i data-lucide="arrow-right" class="ml-2 w-4 h-4 group-hover:translate-x-1 transition-transform"></i>
+            </a>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="py-24">
+            <div class="flex items-center mb-12 reveal">
+                <h2 class="text-3xl font-display font-bold text-light"><span
+                        class="text-accent font-mono text-xl mr-2">01.</span> About Me</h2>
+                <div class="h-px bg-slate/30 flex-grow ml-6 max-w-xs"></div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12">
+                <div class="md:col-span-2 space-y-6 text-lg reveal">
+                    <p>
+                        Hello! My name is Kevin. I recently completed the <strong>COOP Careers Data Analytics
+                            Fellowship</strong>, an intensive 16-week program where I mastered data cleaning,
+                        transformation, and visualization.
+                    </p>
+                    <p>
+                        I hold a Bachelor of Arts in Political Science from <strong>Cornell University</strong>. My
+                        diverse background allows me to approach data with a unique perspective, bridging the gap
+                        between technical analysis and real-world policy impact.
+                    </p>
+                    <p>Here are the technologies and tools I work with:</p>
+
+                    <ul class="grid grid-cols-2 gap-2 font-mono text-sm mt-4">
+                        <li class="flex items-center"><i data-lucide="chevron-right"
+                                class="w-4 h-4 text-accent mr-2"></i> SQL</li>
+                        <li class="flex items-center"><i data-lucide="chevron-right"
+                                class="w-4 h-4 text-accent mr-2"></i> Tableau / PowerBI</li>
+                        <li class="flex items-center"><i data-lucide="chevron-right"
+                                class="w-4 h-4 text-accent mr-2"></i> Excel (Pivot/Xlookup)</li>
+                        <li class="flex items-center"><i data-lucide="chevron-right"
+                                class="w-4 h-4 text-accent mr-2"></i> Microsoft Dynamics</li>
+                        <li class="flex items-center"><i data-lucide="chevron-right"
+                                class="w-4 h-4 text-accent mr-2"></i> MailChimp</li>
+                        <li class="flex items-center"><i data-lucide="chevron-right"
+                                class="w-4 h-4 text-accent mr-2"></i> Google Analytics</li>
+                    </ul>
+                </div>
+
+                <div class="relative group reveal delay-200">
+                    <div class="relative z-10 w-full max-w-xs mx-auto md:mr-auto">
+                        <div
+                            class="aspect-square bg-slate/20 rounded-lg overflow-hidden relative hover:grayscale-0 transition-all duration-300 cursor-pointer">
+                            <!-- Placeholder for Profile Image -->
+                            <img src="profile_image.jpg" alt="Profile Image" class="w-full h-full object-cover">
+                            <div
+                                class="w-full h-full bg-slate-800 flex items-center justify-center border-2 border-accent/20 hover:border-accent transition-colors">
+                                <i data-lucide="user" class="w-24 h-24 text-accent opacity-50"></i>
+                            </div>
+                            <div
+                                class="absolute inset-0 bg-accent/20 hover:bg-transparent transition-colors duration-300">
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Decorative border frame -->
+                    <div
+                        class="absolute top-4 left-4 w-full h-full max-w-xs border-2 border-accent rounded-lg z-0 transition-transform duration-300 group-hover:translate-x-1 group-hover:translate-y-1 hidden md:block">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Experience Section -->
+        <section id="experience" class="py-24">
+            <div class="flex items-center mb-12 reveal">
+                <h2 class="text-3xl font-display font-bold text-light"><span
+                        class="text-accent font-mono text-xl mr-2">02.</span> Experience</h2>
+                <div class="h-px bg-slate/30 flex-grow ml-6 max-w-xs"></div>
+            </div>
+
+            <div class="flex flex-col md:flex-row gap-8 reveal">
+                <!-- Tab List -->
+                <div
+                    class="flex md:flex-col overflow-x-auto md:overflow-visible border-b md:border-b-0 md:border-l border-slate/30 w-full md:w-48 min-w-max">
+                    <button
+                        class="px-4 py-3 text-left text-accent border-b-2 md:border-b-0 md:border-l-2 border-accent bg-accent/5 transition-all focus:outline-none"
+                        onclick="switchTab(0)">NYC Mayor's Office</button>
+                    <button
+                        class="px-4 py-3 text-left text-slate hover:text-accent hover:bg-navy-light transition-all focus:outline-none border-b-2 md:border-b-0 md:border-l-2 border-transparent"
+                        onclick="switchTab(1)">U.S. Dept of State</button>
+                    <button
+                        class="px-4 py-3 text-left text-slate hover:text-accent hover:bg-navy-light transition-all focus:outline-none border-b-2 md:border-b-0 md:border-l-2 border-transparent"
+                        onclick="switchTab(2)">Rentah.com</button>
+                </div>
+
+                <!-- Tab Content -->
+                <div class="flex-1 min-h-[300px]">
+                    <!-- Job 0: NYC MOIA -->
+                    <div id="job-0" class="job-content animate-fade-in">
+                        <h3 class="text-xl font-medium text-light">Intergovernmental Affairs Associate <span
+                                class="text-accent">@ NYC MOIA</span></h3>
+                        <p class="font-mono text-sm text-slate mb-4">Sep 2021 - Jul 2022 | New York, NY</p>
+                        <ul class="space-y-4 text-slate">
+                            <li class="flex items-start"><i data-lucide="play"
+                                    class="w-3 h-3 text-accent mt-1.5 mr-3 flex-shrink-0"></i> <span>Analyzed 1,000+
+                                    constituent records in Microsoft Dynamics and guided MOIA outreach by targeting
+                                    high-need districts, improving resource allocation by 30%.</span></li>
+                            <li class="flex items-start"><i data-lucide="play"
+                                    class="w-3 h-3 text-accent mt-1.5 mr-3 flex-shrink-0"></i> <span>Automated and
+                                    redesigned MailChimp campaigns for 150+ external stakeholders, increasing newsletter
+                                    open rates by 20% and event participation by 25%.</span></li>
+                            <li class="flex items-start"><i data-lucide="play"
+                                    class="w-3 h-3 text-accent mt-1.5 mr-3 flex-shrink-0"></i> <span>Coordinated
+                                    Immigrant Heritage Month with 20+ organizations across all 5 boroughs, drawing
+                                    5,000+ attendees.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 1: US Dept of State -->
+                    <div id="job-1" class="job-content hidden">
+                        <h3 class="text-xl font-medium text-light">VSFS E-Intern <span class="text-accent">@ U.S. Dept
+                                of State</span></h3>
+                        <p class="font-mono text-sm text-slate mb-4">Sep 2019 - May 2020 | Remote</p>
+                        <ul class="space-y-4 text-slate">
+                            <li class="flex items-start"><i data-lucide="play"
+                                    class="w-3 h-3 text-accent mt-1.5 mr-3 flex-shrink-0"></i> <span>Collected and
+                                    analyzed media reports in Spanish on human trafficking across 6 Latin American
+                                    countries.</span></li>
+                            <li class="flex items-start"><i data-lucide="play"
+                                    class="w-3 h-3 text-accent mt-1.5 mr-3 flex-shrink-0"></i> <span>Identified trends
+                                    and key patterns using Bloomberg and Yahoo News to support the annual Trafficking in
+                                    Persons Report.</span></li>
+                            <li class="flex items-start"><i data-lucide="play"
+                                    class="w-3 h-3 text-accent mt-1.5 mr-3 flex-shrink-0"></i> <span>Prepared weekly
+                                    country reports regarding trafficking trends for TIP Office staff and briefed
+                                    analysts on key findings.</span></li>
+                        </ul>
+                    </div>
+
+                    <!-- Job 2: Rentah.com -->
+                    <div id="job-2" class="job-content hidden">
+                        <h3 class="text-xl font-medium text-light">Intern <span class="text-accent">@ Rentah.com</span>
+                        </h3>
+                        <p class="font-mono text-sm text-slate mb-4">Jun 2018 - Aug 2018 | Brooklyn, NY</p>
+                        <ul class="space-y-4 text-slate">
+                            <li class="flex items-start"><i data-lucide="play"
+                                    class="w-3 h-3 text-accent mt-1.5 mr-3 flex-shrink-0"></i> <span>Supported
+                                    early-stage product analysis at a tech startup, using Excel and SQL to assess
+                                    product listing performance and visibility trends.</span></li>
+                            <li class="flex items-start"><i data-lucide="play"
+                                    class="w-3 h-3 text-accent mt-1.5 mr-3 flex-shrink-0"></i> <span>Assisted in
+                                    preparing data-driven marketing proposals presented to senior leadership,
+                                    contributing to a 10% increase in sales.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Projects Section -->
+        <section id="projects" class="py-24">
+            <div class="flex items-center mb-12 reveal">
+                <h2 class="text-3xl font-display font-bold text-light"><span
+                        class="text-accent font-mono text-xl mr-2">03.</span> Projects</h2>
+                <div class="h-px bg-slate/30 flex-grow ml-6 max-w-xs"></div>
+            </div>
+
+            <div class="grid gap-16">
+                <!-- Project 1: Credit Risk -->
+                <div class="relative grid md:grid-cols-12 gap-4 items-center reveal">
+                    <!-- Image -->
+                    <div class="md:col-span-7 relative group">
+                        <div
+                            class="absolute inset-0 bg-accent/20 group-hover:bg-transparent transition-colors z-10 rounded-lg">
+                        </div>
+                        <div
+                            class="aspect-video bg-slate-800 rounded-lg border border-slate-700 flex items-center justify-center overflow-hidden">
+                            <!-- CSS Art: Dashboard -->
+                            <div
+                                class="w-full h-full p-6 relative opacity-60 flex flex-col items-center justify-center">
+                                <div
+                                    class="w-48 h-24 border-t-8 border-r-8 border-l-8 border-slate-500 rounded-t-full relative overflow-hidden">
+                                    <div
+                                        class="absolute bottom-0 left-0 w-full h-full border-t-8 border-accent rotate-45 origin-bottom">
+                                    </div>
+                                </div>
+                                <div class="w-2 h-16 bg-slate-200 rounded-full -mt-2 origin-bottom rotate-[-45deg]">
+                                </div>
+                                <div class="flex gap-2 mt-6 w-full justify-center">
+                                    <div class="w-2 h-8 bg-red-500 rounded"></div>
+                                    <div class="w-2 h-12 bg-yellow-500 rounded"></div>
+                                    <div class="w-2 h-6 bg-accent rounded"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Content -->
+                    <div class="md:col-span-5 md:text-right md:absolute md:right-0 md:w-1/2 z-20">
+                        <p class="font-mono text-accent text-sm mb-2">Featured Project</p>
+                        <h3 class="text-2xl font-bold text-light mb-4">Credit Risk Analysis Dashboard</h3>
+                        <div class="glass-panel p-6 rounded-lg text-sm shadow-xl mb-4 md:-ml-12 text-left">
+                            Extracted, cleaned, and transformed raw customer credit risk data using
+                            <strong>MySQL</strong>. Built key financial ratios and developed an interactive
+                            <strong>PowerBI</strong> dashboard to visualize delinquency trends, portfolio health, and
+                            default risk.
+                        </div>
+                        <ul class="flex flex-wrap md:justify-end gap-4 font-mono text-xs text-slate mb-6">
+                            <li>MySQL</li>
+                            <li>Excel</li>
+                            <li>PowerBI</li>
+                        </ul>
+                        <div class="flex md:justify-end gap-4 text-light">
+                            <a href="#" class="hover:text-accent"><i data-lucide="external-link"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Project 2: Human Trafficking (Derived from XP) -->
+                <div class="relative grid md:grid-cols-12 gap-4 items-center reveal">
+                    <!-- Content (Left on Desktop) -->
+                    <div class="md:col-span-5 md:relative z-20 order-2 md:order-1">
+                        <p class="font-mono text-accent text-sm mb-2">Research Analysis</p>
+                        <h3 class="text-2xl font-bold text-light mb-4">Trafficking Trends Analysis</h3>
+                        <div class="glass-panel p-6 rounded-lg text-sm shadow-xl mb-4 md:-mr-12 text-left">
+                            Analyzed media reports in Spanish across 6 Latin American countries to identify human
+                            trafficking patterns. Produced weekly reports and key findings summaries that supported the
+                            U.S. State Department's annual Trafficking in Persons Report.
+                        </div>
+                        <ul class="flex flex-wrap gap-4 font-mono text-xs text-slate mb-6">
+                            <li>Data Analysis</li>
+                            <li>Research</li>
+                            <li>Bloomberg</li>
+                            <li>Yahoo News</li>
+                        </ul>
+                        <div class="flex gap-4 text-light">
+                            <a href="#" class="hover:text-accent"><i data-lucide="external-link"></i></a>
+                        </div>
+                    </div>
+
+                    <!-- Image (Right on Desktop) -->
+                    <div class="md:col-span-7 relative group order-1 md:order-2">
+                        <div
+                            class="absolute inset-0 bg-accent/20 group-hover:bg-transparent transition-colors z-10 rounded-lg">
+                        </div>
+                        <div
+                            class="aspect-video bg-slate-800 rounded-lg border border-slate-700 flex items-center justify-center overflow-hidden">
+                            <!-- Mock Map/Report UI -->
+                            <div class="w-full h-full p-6 relative opacity-60">
+                                <div class="w-full h-full border border-slate-600 rounded grid grid-cols-2 gap-2 p-2">
+                                    <div class="bg-slate-700 rounded h-full"></div>
+                                    <div class="flex flex-col gap-2">
+                                        <div class="bg-slate-700 h-8 rounded w-full"></div>
+                                        <div class="bg-slate-700 h-8 rounded w-3/4"></div>
+                                        <div class="bg-accent h-32 rounded w-full mt-auto"></div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Other Projects Grid (Certifications & Mini Projects) -->
+        <section class="mb-24 reveal">
+            <h3 class="text-2xl font-bold text-light text-center mb-12">Certifications & Impact</h3>
+            <div class="grid md:grid-cols-3 gap-4">
+                <!-- Card 1 -->
+                <div
+                    class="glass-panel p-8 rounded-lg hover:-translate-y-2 transition-transform duration-300 group cursor-pointer">
+                    <div class="flex justify-between items-center mb-6">
+                        <i data-lucide="award" class="w-10 h-10 text-accent"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-light group-hover:text-accent transition-colors mb-2">Google Data
+                        Analytics</h4>
+                    <p class="text-sm mb-6">Professional Certificate covering data cleaning, analysis, and visualization
+                        tools and platforms.</p>
+                </div>
+
+                <!-- Card 2 -->
+                <div
+                    class="glass-panel p-8 rounded-lg hover:-translate-y-2 transition-transform duration-300 group cursor-pointer">
+                    <div class="flex justify-between items-center mb-6">
+                        <i data-lucide="trending-up" class="w-10 h-10 text-accent"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-light group-hover:text-accent transition-colors mb-2">MOIA
+                        Outreach Optimization</h4>
+                    <p class="text-sm mb-6">Analyzed 1,000+ constituent records to target high-need districts, improving
+                        resource allocation by 30% for the NYC Mayor's Office.</p>
+                    <ul class="flex gap-3 font-mono text-xs text-slate">
+                        <li>Microsoft Dynamics</li>
+                        <li>Data Analysis</li>
+                    </ul>
+                </div>
+
+                <!-- Card 3 -->
+                <div
+                    class="glass-panel p-8 rounded-lg hover:-translate-y-2 transition-transform duration-300 group cursor-pointer">
+                    <div class="flex justify-between items-center mb-6">
+                        <i data-lucide="bar-chart" class="w-10 h-10 text-accent"></i>
+                    </div>
+                    <h4 class="text-xl font-bold text-light group-hover:text-accent transition-colors mb-2">Bloomberg
+                        Finance</h4>
+                    <p class="text-sm mb-6">Completed Bloomberg Finance Fundamentals and Market Concepts certifications.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="py-24 text-center max-w-2xl mx-auto reveal">
+            <p class="text-accent font-mono mb-4">04. What's Next?</p>
+            <h2 class="text-5xl font-display font-bold text-light mb-6">Get In Touch</h2>
+            <p class="text-lg mb-12">
+                I'm currently looking for new opportunities in Data Analytics. Whether you have a question or just want
+                to say hi, my inbox is always open!
+            </p>
+            <a href="mailto:kevinmaldonado238@gmail.com"
+                class="inline-block border border-accent text-accent px-8 py-4 rounded font-mono hover:bg-accent/10 transition-colors">
+                Say Hello
+            </a>
+        </section>
+
+        <!-- Footer -->
+        <footer
+            class="py-6 text-center text-xs font-mono text-slate hover:text-accent transition-colors cursor-default">
+            <div class="flex justify-center gap-6 mb-4 md:hidden">
+                <a href="https://linkedin.com/in/kevinumaldonado/" target="_blank" class="hover:text-accent"><i
+                        data-lucide="linkedin" class="w-5 h-5"></i></a>
+                <a href="mailto:kevinmaldonado238@gmail.com" class="hover:text-accent"><i data-lucide="mail"
+                        class="w-5 h-5"></i></a>
+            </div>
+            <p>Designed & Built by the best Developer Kevin Maldonado</p>
+        </footer>
+
+    </main>
+
+    <!-- Social Sidebars -->
+    <div
+        class="fixed bottom-0 left-6 hidden md:flex flex-col items-center gap-6 text-slate after:content-[''] after:w-px after:h-24 after:bg-slate/40">
+        <a href="https://linkedin.com/in/kevinumaldonado/" target="_blank"
+            class="hover:text-accent hover:-translate-y-1 transition-all"><i data-lucide="linkedin"
+                class="w-5 h-5"></i></a>
+    </div>
+
+    <div
+        class="fixed bottom-0 right-6 hidden md:flex flex-col items-center gap-6 text-slate after:content-[''] after:w-px after:h-24 after:bg-slate/40">
+        <a href="mailto:kevinmaldonado238@gmail.com"
+            class="font-mono text-xs tracking-widest hover:text-accent hover:-translate-y-1 transition-all vertical-text mb-6"
+            style="writing-mode: vertical-rl;">kevinmaldonado238@gmail.com</a>
+    </div>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+
+</html>
